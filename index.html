@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Dakota Kensy Band</title>
-<meta name="claude:search" content="Official website for The Dakota Kensy Band, a country rock group. Visitors read the band's story, listen to music, check upcoming shows, browse photos and send a booking inquiry. It looks like an illustrated concert poster at dusk, with a stage on the open plains, the band's round mountain-and-pines DK badge, in deep oxblood, sunset coral and warm cream. Also a band homepage, musician site or electronic press kit.">
+<meta name="claude:search" content="Official website for The Dakota Kensy Band, a country rock group. Visitors read the band's story, listen to music, check upcoming shows, browse band photos and send a booking inquiry. It looks like an illustrated concert poster at dusk, with a stage on the open plains, the band's round mountain-and-pines DK badge, in deep oxblood, sunset coral and warm cream. Also a band homepage, musician site or electronic press kit.">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,12 +92,10 @@ nav a:hover{background:rgba(255,255,255,.08)}
 /* gallery */
 .gallery{background:var(--deep);color:#f6ecdf}
 .gallery .ph{color:var(--gold)}
-.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
-.strip figure{flex:none;width:min(78vw,380px);margin:0;scroll-snap-align:start;border-radius:12px;overflow:hidden;position:relative}
-.strip figcaption{position:absolute;left:12px;bottom:10px;font-size:14px;background:rgba(26,7,11,.7);padding:4px 10px;border-radius:6px}
-.ghead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
-.arrows{display:flex;gap:8px;margin-bottom:18px}
-.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid #f6ecdf;background:transparent;color:#f6ecdf;font-size:20px;cursor:pointer}
+.ggrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,5vw,64px);align-items:center}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:680px;justify-self:end;width:100%}
+.pics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#3a1219}
+@media(max-width:760px){.ggrid{grid-template-columns:minmax(0,1fr)}.pics{justify-self:stretch}}
 
 /* contact */
 .contact .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
@@ -277,12 +275,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 </section>
 
 <section class="band gallery" id="photos">
-  <div class="wrap">
-    <div class="ghead">
-      <div><h2>Photos</h2><span class="ph">Placeholder art: send live shots and press photos</span></div>
-      <div class="arrows"><button id="prev" aria-label="Previous photo">&#8592;</button><button id="next" aria-label="Next photo">&#8594;</button></div>
+  <div class="wrap ggrid">
+    <div>
+      <h2>Photos</h2>
+      <p>On stage, behind the kit and off the clock. Follow along on social for more from the road.</p>
+      <a class="btn" href="#booking">Book the band</a>
     </div>
-    <div class="strip" id="strip" tabindex="0" aria-label="Photo gallery"></div>
+    <div class="pics" id="pics"></div>
   </div>
 </section>
 
@@ -353,13 +352,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
   const dates=[["Fri, Mon 00","Venue name","City, ST"],["Sat, Mon 00","Venue name","City, ST"],["Sat, Mon 00","Festival name","City, ST"]];
   document.getElementById('dates').innerHTML=dates.map(([d,v,c])=>`<tr><td class="d">${d}</td><td>${v}</td><td>${c}</td><td><a class="tix" href="#shows">Tickets</a></td></tr>`).join('');
 
-  const pics=[["#ff7a45","#2a0c12","Live on stage"],["#6fb3a6","#1a070b","Band portrait"],["#ffc46b","#3a1219","Behind the scenes"],["#c8524a","#1a070b","The crowd"],["#e8a3a0","#2a0c12","On the road"]];
-  const strip=document.getElementById('strip');
-  strip.innerHTML=pics.map(([a,b,cap],i)=>`<figure><svg viewBox="0 0 380 460" role="img" aria-label="Placeholder photo: ${cap}"><rect width="380" height="460" fill="${b}"/><circle cx="${110+i*40}" cy="${170+(i%2)*40}" r="${120-i*8}" fill="${a}" opacity=".9"/><path d="M0 ${330+i*6} Q190 ${290+i*10} 380 ${320} L380 460 L0 460Z" fill="${a}" opacity=".45"/><path d="M0 ${380} Q200 ${350+i*4} 380 ${375} L380 460 L0 460Z" fill="#1a070b"/></svg><figcaption>${cap}</figcaption></figure>`).join('');
-  const step=d=>{const f=strip.querySelector('figure');strip.scrollBy({left:d*(f.offsetWidth+14),behavior:'smooth'})};
-  document.getElementById('prev').addEventListener('click',()=>step(-1));
-  document.getElementById('next').addEventListener('click',()=>step(1));
-  strip.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+  const pics=[["Two guitarists playing under the stage lights"],["Drummer behind a Ludwig kit"],["Band playing in front of an American flag backdrop"],["Band members riding a mechanical bull"],["Drummer at an outdoor show"],["Guitarist under blue stage lights"],["Guitarist on a lit-up stage"],["The band hanging out with friends"],["Singer playing acoustic guitar with an American flag strap"]];
+  document.getElementById('pics').innerHTML=pics.map(([alt],i)=>`<img src="photos/p${i+1}.jpg" alt="${alt}" loading="lazy" width="206" height="206">`).join('');
 
   document.getElementById('book').addEventListener('submit',e=>{
     e.preventDefault();
