@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Dakota Kensy Band</title>
-<meta name="claude:search" content="Official website for The Dakota Kensy Band, a country rock group. Visitors read the band's story, listen to music, check upcoming shows, browse photos and send a booking inquiry. It looks like an illustrated concert poster at dusk, with a stage on the open plains in deep oxblood, sunset coral and warm cream. Also a band homepage, musician site or electronic press kit.">
+<meta name="claude:search" content="Official website for The Dakota Kensy Band, a country rock group. Visitors read the band's story, listen to music, check upcoming shows, browse photos and send a booking inquiry. It looks like an illustrated concert poster at dusk, with a stage on the open plains, the band's round mountain-and-pines DK badge, in deep oxblood, sunset coral and warm cream. Also a band homepage, musician site or electronic press kit.">
+<link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
@@ -35,7 +36,8 @@ p{margin:0 0 14px;max-width:66ch}
 /* nav */
 header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--deep) 88%,transparent);backdrop-filter:blur(8px);color:#f6ecdf}
 header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
-.logo{font-family:Anton,Impact,sans-serif;font-size:22px;text-decoration:none;white-space:nowrap;margin-right:auto}
+.logo{font-family:Anton,Impact,sans-serif;font-size:22px;text-decoration:none;white-space:nowrap;margin-right:auto;display:flex;align-items:center;gap:10px}
+.logo img{width:44px;height:44px}
 .logo span{color:var(--sun)}
 nav{display:flex;gap:4px;overflow-x:auto}
 nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px}
@@ -44,10 +46,11 @@ nav a:hover{background:rgba(255,255,255,.08)}
 
 /* hero */
 .hero{position:relative;background:#1a070b;color:#f6ecdf;overflow:hidden}
-.hero svg.scene{width:100%;height:clamp(360px,62vh,640px);object-fit:cover}
+.hero svg.scene{width:100%;height:clamp(480px,72vh,700px);object-fit:cover}
 .hero .copy{position:absolute;inset:auto 0 0 0;padding:0 max(5vw,16px) clamp(28px,5vw,64px);background:linear-gradient(transparent,rgba(26,7,11,.85) 55%)}
 .hero h1{font-size:clamp(48px,10vw,128px);line-height:.95;text-shadow:0 4px 24px rgba(0,0,0,.4)}
 .hero p{font-size:clamp(17px,2vw,20px);color:#f1d9c6;margin:14px 0 22px}
+.badge{width:clamp(110px,15vw,180px);height:auto;margin-bottom:18px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.45))}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
 
 /* about */
@@ -128,7 +131,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 
 <header>
   <div class="wrap">
-    <a class="logo" href="#top">Dakota Kensy <span>Band</span></a>
+    <a class="logo" href="#top"><img src="logo.png" alt="">Dakota Kensy <span>Band</span></a>
     <nav aria-label="Main">
       <a href="#about">About</a><a href="#music">Music</a><a href="#shows">Shows</a><a href="#photos">Photos</a><a href="#booking">Booking</a>
     </nav>
@@ -206,6 +209,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
   </svg>
   <div class="copy">
     <div class="wrap">
+      <img class="badge" src="logo.png" alt="Dakota Kensy logo: DK monogram with mountains and pine trees">
       <h1>The Dakota<br>Kensy Band</h1>
       <p>Country rock with loud guitars, big harmonies and long nights. Catch us on the road.</p>
       <div class="ctas"><a class="btn" href="#shows">See tour dates</a><a class="btn ghost" href="#music">Listen now</a></div>
